@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>よくある質問 | ヒムタカ Mobile ACP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 400;
+  background: #F9F4EC;
+  color: #3D2B1F;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* ── ヘッダー ── */
+.header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid #C9A97A;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  color: #3D2B1F;
+}
+
+.logo-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #9B6E3E;
+  text-transform: uppercase;
+  margin: 4px 0 10px;
+}
+
+.page-title {
+  font-size: 16px;
+  color: #9B6E3E;
+  letter-spacing: 0.12em;
+}
+
+/* ── カテゴリラベル ── */
+.cat-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #9B6E3E;
+  text-transform: uppercase;
+  margin: 2rem 0 1rem;
+}
+
+.cat-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #C9A97A;
+  flex-shrink: 0;
+}
+
+/* ── FAQ アイテム ── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid rgba(201,169,122,0.3);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.faq-item.open {
+  border-color: #C9A97A;
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.faq-q:hover { background: #FDF8F0; }
+
+.faq-q-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3D2B1F;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+.faq-icon {
+  font-size: 20px;
+  color: #C9A97A;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.25s;
+  padding: 0 20px;
+  font-size: 14px;
+  color: #6B4E35;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+
+.faq-item.open .faq-a {
+  max-height: 400px;
+  padding: 0 20px 20px;
+}
+
+/* ── CTA ── */
+.cta-box {
+  margin-top: 3rem;
+  background: #3D2B1F;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 2px;
+}
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: #F9F4EC;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.cta-sub {
+  font-size: 13px;
+  color: rgba(249,244,236,0.65);
+  letter-spacing: 0.08em;
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #C9A97A;
+  color: #3D2B1F;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 36px;
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.cta-btn:hover { background: #E8D5A3; }
+
+/* ── フッター ── */
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201,169,122,0.3);
+}
+
+footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #B08A60;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="logo">ヒムタカ Mobile ACP</div>
+    <div class="logo-sub">Voice Care Acupuncture · 出張専門</div>
+    <div class="page-title">よくあるご質問</div>
+  </div>
+
+  <!-- 鍼灸について -->
+  <div class="cat-label">鍼灸について</div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">鍼は痛くないですか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">使用する鍼は髪の毛ほどの細さです。チクッとする感覚はありますが、ほとんどの方が「思ったより全然痛くなかった」とおっしゃいます。刺さった後は「ずーんとした重さ」や「じんわりした温かさ」を感じることがあり、これが効いているサインです。</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">耳鼻科に通っていますが、一緒に受けても大丈夫ですか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">はい、問題ありません。声帯ポリープや上咽頭炎など耳鼻科的な治療と鍼灸・手技は併用できます。むしろ相乗効果が期待できる場合も多くあります。受診中の方は初回に必ずお伝えください。</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">何回くらいで効果を感じますか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">多くの方が初回〜3回目で「喉が楽になった」「高音が出やすくなった」と感じてくださいます。ただし、慢性的な疲れや長年の癖は、継続的なケアで根本から整えていくことが大切です。まずは5〜6回を目安に続けてみてください。</div>
+    </div>
+
+  </div>
+
+  <!-- 施術について -->
+  <div class="cat-label">施術について</div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">ステージ直前でも施術を受けられますか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">はい、受けていただけます。ただし、ステージ前日・当日はリラックス系の軽めの施術（ストレッチ・手技中心）をおすすめします。鍼後は体が一時的にだるく感じることがあるため、本番の2〜3日前までに強めの施術を受けておくのが理想的です。</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">施術当日に気をつけることはありますか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">施術後は血行が良くなっているため、当日の激しい発声練習・飲酒・激しい運動はお控えください。水分をこまめにとり、できれば早めに休んでいただくと回復がより早くなります。</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">出張施術とはどういうものですか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">ご自宅やご指定の場所に直接伺って施術します。施術に必要な道具はすべて持参しますので、特別な準備は不要です。施術後そのまま自宅でお休みいただけるのが出張施術の大きなメリットです。</div>
+    </div>
+
+  </div>
+
+  <!-- 料金・予約について -->
+  <div class="cat-label">料金・予約について</div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">支払い方法を教えてください。</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">現金・クレジットカード（Square）に対応しています。施術後にお支払いいただけます。</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">キャンセルはいつまでできますか？</span>
+        <span class="faq-icon">＋</span>
+      </button>
+      <div class="faq-a">前日までにLINEにてご連絡ください。当日のキャンセルはキャンセル料が発生する場合がございます。体調不良など急なご事情の場合はご相談ください。</div>
+    </div>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <p class="cta-title">その他のご質問は<br>LINEでお気軽に。</p>
+    <p class="cta-sub">回答できない内容はございません。<br>まずはお気軽にメッセージください。</p>
+    <a href="https://lin.ee/868gqqno" class="cta-btn">LINEで質問する</a>
+  </div>
+
+  <footer>
+    <p>ヒムタカ Mobile ACP · Voice Care Acupuncture · Kameoka, Kyoto</p>
+  </footer>
+
+</div>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
